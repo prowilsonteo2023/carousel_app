@@ -29,7 +29,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SingleChildScrollView (
+      body: SingleChildScrollView(
         child: Center(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
@@ -55,11 +55,12 @@ class _HomePageState extends State<HomePage> {
                     height: 300.0,
                     autoPlay: true,
                     enlargeCenterPage: true,
-                     onPageChanged: (index, reason) { // This callback updates the index
-            setState(() {
-              _currentIndex = index;
-            });
-          },
+                    onPageChanged: (index, reason) {
+                      // This callback updates the index
+                      setState(() {
+                        _currentIndex = index;
+                      });
+                    },
                   ),
                   items: carouselItems.map<Widget>((item) {
                     return Builder(
@@ -97,60 +98,73 @@ class _HomePageState extends State<HomePage> {
                     );
                   }).toList(),
                 ),
-                 SizedBox(height: 5), // Add some space
-      DotsIndicator(
-        dotsCount: carouselItems.length, // Total number of dots
-        position: _currentIndex, // Current active dot position
-        decorator: DotsDecorator(
-          size: const Size.square(8.0),
-          activeSize: const Size(20.0, 8.0),
-          activeShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
-          color: Colors.grey, // Inactive dot color
-          activeColor: Colors.red, // Active dot color
-        ),
-      ),
-                 SizedBox(height: 20),
-               ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                 minimumSize: Size.fromHeight(40), // Sets the button's height to 40 pixels
-                backgroundColor: Colors.red, // Sets the button's background color to red
-                foregroundColor: Colors.white, // Sets the text/icon color for contrast
-                padding: const EdgeInsets.symmetric(vertical: 15.0),
-              ),
-              onPressed: () {
-                // Handle button press
-              },
-              child: const Text('Register', style: TextStyle(fontSize: 14.0),),
-            ),
-             SizedBox(height: 10),
-             SizedBox(
-               width: double.infinity,
-               child: OutlinedButton(
-              onPressed: () {
-                // Add your button press logic here
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Button Pressed!')),
-                );
-              },
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.red, // Sets the text color to red
-                side: const BorderSide(
-                  color: Colors.red, // Sets the border color to red
-                  width: 2.0, // Sets the border width
+                SizedBox(height: 5), // Add some space
+                DotsIndicator(
+                  dotsCount: carouselItems.length, // Total number of dots
+                  position: _currentIndex, // Current active dot position
+                  decorator: DotsDecorator(
+                    size: const Size.square(8.0),
+                    activeSize: const Size(20.0, 8.0),
+                    activeShape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5.0),
+                    ),
+                    color: Colors.grey, // Inactive dot color
+                    activeColor: Colors.red, // Active dot color
+                  ),
                 ),
-                padding: const EdgeInsets.symmetric(vertical: 15.0), // Adds vertical padding
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20.0), // Optional: adds rounded corners
+                SizedBox(height: 20),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size.fromHeight(
+                      40,
+                    ), // Sets the button's height to 40 pixels
+                    backgroundColor:
+                        Colors.red, // Sets the button's background color to red
+                    foregroundColor:
+                        Colors.white, // Sets the text/icon color for contrast
+                    padding: const EdgeInsets.symmetric(vertical: 15.0),
+                  ),
+                  onPressed: () {
+                    // Handle button press
+                  },
+                  child: const Text(
+                    'Register',
+                    style: TextStyle(fontSize: 14.0),
+                  ),
                 ),
-              ),
-              child: const Text(
-                'Sign in',
-                style: TextStyle(fontSize: 14.0),
-              ),
-            ),
-             ),
-             SizedBox(height: 20),
-             Text('Explore as guest')
+                SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      // Add your button press logic here
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Button Pressed!')),
+                      );
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.red, // Sets the text color to red
+                      side: const BorderSide(
+                        color: Colors.red, // Sets the border color to red
+                        width: 2.0, // Sets the border width
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 15.0,
+                      ), // Adds vertical padding
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          20.0,
+                        ), // Optional: adds rounded corners
+                      ),
+                    ),
+                    child: const Text(
+                      'Sign in',
+                      style: TextStyle(fontSize: 14.0),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 20),
+                Text('Explore as guest'),
               ],
             ),
           ),
